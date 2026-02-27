@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web Meats | Wholesale Beef & Pork Supplier</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandRed: '#b11226',
+            brandBlack: '#0b0b0b'
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-brandBlack text-white overflow-x-hidden">
+
+<!-- NAV -->
+<header class="sticky top-0 z-50 bg-black/80 backdrop-blur border-b border-white/10">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+
+    <!-- Logo -->
+    <a href="#home" class="flex items-center">
+      <img src="assets/images/logo.png" alt="Web Meats Logo" class="h-8 sm:h-14 md:h-10 object-contain" />
+      <!-- Optional fallback text for accessibility -->
+      <span class="sr-only">WEB MEATS</span>
+    </a>
+
+    <nav class="hidden md:flex gap-8 text-sm uppercase">
+      <a href="#meats" class="hover:text-brandRed transition">Our Meats</a>
+      <a href="#farm" class="hover:text-brandRed transition">Our Farm</a>
+      <a href="#location" class="hover:text-brandRed transition">Location</a>
+      <a href="#contact" class="hover:text-brandRed transition">Contact</a>
+    </nav>
+
+    <button id="menuBtn" class="md:hidden text-2xl">☰</button>
+  </div>
+</header>
+
+<!-- PRICES / WHOLESALE -->
+<section id="prices" class="bg-black border-b border-white/10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-20">
+
+    <h3 class="text-3xl sm:text-4xl font-bold mb-6">
+      Wholesale Price List
+    </h3>
+
+    <!-- Mobile-compact table -->
+    <div class="overflow-hidden rounded-xl border border-white/10">
+      <table class="w-full text-sm sm:text-base">
+        <tbody class="divide-y divide-white/10">
+
+          <!-- Beef -->
+          <tr class="bg-brandBlack">
+            <td class="px-4 py-3">
+              <p class="font-semibold text-white">Super Beef</p>
+              <p class="text-white/60 text-xs">
+                Bulk · Butcheries · Restaurants
+              </p>
+            </td>
+            <td class="px-4 py-3 text-brandRed font-bold whitespace-nowrap">
+              $5 / kg
+            </td>
+            <td class="px-4 py-3 text-right">
+              <a
+                href="https://wa.me/263773966452?text=Hello%20Web%20Meats%2C%20I%20want%20to%20order%20Super%20Beef%20at%20%245%2Fkg"
+                target="_blank"
+                class="text-green-500 font-semibold hover:underline">
+                Order
+              </a>
+            </td>
+          </tr>
+
+          <!-- Pork -->
+          <tr class="bg-brandBlack">
+            <td class="px-4 py-3">
+              <p class="font-semibold text-white">Pork (Wholesale)</p>
+              <p class="text-white/60 text-xs">
+                Fresh · Hygienic · Reliable supply
+              </p>
+            </td>
+            <td class="px-4 py-3 text-brandRed font-bold whitespace-nowrap">
+              Call
+            </td>
+            <td class="px-4 py-3 text-right">
+              <a
+                href="https://wa.me/263773966452?text=Hello%20Web%20Meats%2C%20I%20want%20to%20order%20Wholesale%20Pork"
+                target="_blank"
+                class="text-green-500 font-semibold hover:underline">
+                Order
+              </a>
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+
+    <p class="mt-4 text-white/60 text-xs sm:text-sm">
+      Daily & weekly supply available · Bulk buyers welcome
+    </p>
+
+  </div>
+</section>
+
+<!-- Mobile Overlay -->
+<div id="menuOverlay"
+     class="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 hidden"
+     onclick="toggleMenu()"></div>
+
+<!-- Mobile Sidebar -->
+<aside id="mobileMenu"
+       class="fixed top-0 right-0 h-full w-72 bg-brandBlack z-50
+              translate-x-full transition-transform duration-300
+              border-l border-white/10">
+
+  <div class="p-6 flex justify-between items-center border-b border-white/10">
+    <span class="text-lg font-bold text-brandRed">MENU</span>
+    <button onclick="toggleMenu()">✕</button>
+  </div>
+
+  <nav class="flex flex-col p-6 gap-6 uppercase text-sm">
+    <a href="#meats" onclick="toggleMenu()" class="hover:text-brandRed">Our Meats</a>
+    <a href="#farm" onclick="toggleMenu()" class="hover:text-brandRed">Our Farm</a>
+    <a href="#location" onclick="toggleMenu()" class="hover:text-brandRed">Location</a>
+    <a href="#contact" onclick="toggleMenu()" class="hover:text-brandRed">Contact</a>
+  </nav>
+</aside>
+
+<!-- HERO -->
+<section class="relative h-[95vh] flex items-center">
+  <img src="assets/images/Hero.jpg"
+       class="absolute inset-0 w-full h-full object-cover opacity-40" />
+  <div class="absolute inset-0 bg-gradient-to-r from-black via-black/70 to-transparent"></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-6 reveal">
+    <h2 class="text-5xl md:text-7xl font-extrabold leading-tight">
+      Wholesale.<br>
+      Fresh.<br>
+      <span class="text-brandRed">Built for Bulk Buyers.</span>
+    </h2>
+    <p class="mt-6 max-w-xl text-lg text-white/80">
+      Fresh, hygienically processed beef and pork supplied reliably to
+      butcheries, restaurants, hotels, caterers and bulk buyers across Harare.
+    </p>
+  </div>
+</section>
+
+<!-- MEATS -->
+<section id="meats" class="py-28 bg-black">
+  <div class="max-w-7xl mx-auto px-6">
+    <h3 class="text-4xl font-bold mb-16 reveal">Wholesale Meat Supply</h3>
+
+    <div class="grid md:grid-cols-2 gap-12">
+      <div class="group reveal">
+        <img src="assets/images/beef-cuts.jpg"
+             class="rounded-xl mb-6 transition group-hover:scale-105 hover:brightness-110 shadow-lg" />
+        <h4 class="text-2xl font-semibold">Super Beef</h4>
+        <p class="text-white/70 mt-2">
+          Fresh, affordable beef ideal for butcheries, restaurants and families
+          buying in bulk.
+        </p>
+      </div>
+
+      <div class="group reveal">
+        <img src="assets/images/pork-cuts.jpg"
+             class="rounded-xl mb-6 transition group-hover:scale-105 hover:brightness-110 shadow-lg" />
+        <h4 class="text-2xl font-semibold">Wholesale Pork</h4>
+        <p class="text-white/70 mt-2">
+          Consistently fresh, well-graded pork with clean processing and
+          professional handling.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FARM -->
+<section id="farm" class="py-28 bg-brandBlack">
+  <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+    <img src="assets/images/cows.jpg"
+         class="rounded-xl shadow-xl hover:brightness-110 transition reveal" />
+    <div class="reveal">
+      <h3 class="text-4xl font-bold mb-6">Supplying Freshness You Can Trust</h3>
+      <p class="text-white/80 leading-relaxed text-lg">
+        At Web Meats Enterprises Pvt Ltd, we focus on reliability, hygiene and
+        consistency. Our supply model supports daily and weekly orders with
+        confidence.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section id="location" class="py-28 bg-black">
+  <div class="max-w-7xl mx-auto px-6 reveal">
+    <h3 class="text-4xl font-bold mb-4">Visit Our Shop</h3>
+    <p class="text-white/70 mb-10">
+      Number 07 Woodgate, Mount Pleasant, Harare
+    </p>
+
+    <div class="rounded-xl overflow-hidden border border-white/10 shadow-xl">
+      <iframe
+        class="w-full h-[420px]"
+        src="https://www.google.com/maps?q=7+Woodgate+Mount+Pleasant+Harare+Zimbabwe&output=embed"
+        loading="lazy">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="py-24 bg-brandBlack">
+  <div class="max-w-7xl mx-auto px-6 reveal">
+    <h3 class="text-4xl font-bold mb-8">Order & Enquiries</h3>
+
+    <div class="grid md:grid-cols-3 gap-8 text-white/80">
+      <div>
+        <p class="font-semibold text-white">Address</p>
+        <p>Number 07 Woodgate<br>Mount Pleasant<br>Harare, Zimbabwe</p>
+      </div>
+
+      <div>
+        <p class="font-semibold text-white">Phone</p>
+        <p>+263 773 966 452</p>
+      </div>
+
+      <div>
+        <p class="font-semibold text-white">WhatsApp</p>
+        <p>Fast wholesale orders & stock booking</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="py-10 border-t border-white/10 text-center text-white/60 text-sm">
+  © 2026 Web Meats Enterprises Pvt Ltd. Quality Delivered.
+</footer>
+
+<!-- WHATSAPP FLOATING BUTTON -->
+
+<a href="https://wa.me/263773966452?text=Hello%20Web%20Meats%2C%20I%20want%20to%20place%20a%20wholesale%20order"
+   target="_blank"
+   rel="noopener"
+   aria-label="Chat on WhatsApp"
+   style="
+     position: fixed;
+     bottom: 24px;
+     right: 24px;
+     z-index: 2147483647;
+     width: 56px;
+     height: 56px;
+     border-radius: 9999px;
+     background: rgb(34, 197, 94);
+     color: white;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     text-decoration: none;
+     box-shadow: rgba(34, 197, 94, 0.45) 0px 12px 30px;
+     transition: transform 0.2s, box-shadow 0.2s;
+   "
+   onmouseover="this.style.transform='scale(1.05)'"
+   onmouseout="this.style.transform='scale(1)'">
+
+  <svg xmlns="http://www.w3.org/2000/svg"
+       viewBox="0 0 32 32"
+       width="26"
+       height="26"
+       fill="currentColor">
+    <path d="M16.02 3C8.83 3 3 8.83 3 16c0 2.82.74 5.48 2.02 7.78L3 29l5.47-1.97A12.96 12.96 0 0016.02 29C23.2 29 29 23.17 29 16S23.2 3 16.02 3zm0 23.5a10.9 10.9 0 01-5.55-1.52l-.4-.24-3.25 1.17 1.06-3.36-.22-.43A10.93 10.93 0 1116.02 26.5zm6.02-7.93c-.33-.17-1.94-.96-2.24-1.07-.3-.11-.52-.17-.74.17-.22.33-.85 1.07-1.04 1.29-.19.22-.37.25-.7.08-.33-.17-1.4-.52-2.66-1.67-.98-.87-1.64-1.95-1.83-2.28-.19-.33-.02-.51.15-.68.15-.15.33-.37.5-.56.17-.19.22-.33.33-.55.11-.22.06-.41-.03-.58-.08-.17-.74-1.79-1.01-2.45-.26-.63-.52-.55-.74-.56-.19-.01-.41-.01-.63-.01-.22 0-.58.08-.89.41-.3.33-1.16 1.14-1.16 2.75s1.19 3.17 1.36 3.39c.17.22 2.35 3.59 5.7 5.04.8.34 1.42.54 1.9.69.8.25 1.53.21 2.11.13.63-.09 1.94-.8 2.22-1.58.28-.78.28-1.45.19-1.58-.08-.13-.3-.22-.63-.39z"/>
+  </svg>
+</a>
+
+
+<!-- SCRIPTS -->
+<script>
+  const menuBtn = document.getElementById('menuBtn')
+  const mobileMenu = document.getElementById('mobileMenu')
+  const overlay = document.getElementById('menuOverlay')
+
+  function toggleMenu() {
+    mobileMenu.classList.toggle('translate-x-full')
+    overlay.classList.toggle('hidden')
+  }
+
+  menuBtn.addEventListener('click', toggleMenu)
+
+  const reveals = document.querySelectorAll('.reveal')
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('opacity-100', 'translate-y-0')
+      }
+    })
+  }, { threshold: 0.15 })
+
+  reveals.forEach(el => {
+    el.classList.add('opacity-0', 'translate-y-8', 'transition', 'duration-700')
+    observer.observe(el)
+  })
+</script>
+
+</body>
+</html>
